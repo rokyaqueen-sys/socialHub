@@ -1,0 +1,872 @@
+// Main SCSS file for SocialHub - Fully Responsive Design
+
+// ============================================
+// CSS Variables
+// ============================================
+:root {
+  --primary-color: #6366f1;
+  --secondary-color: #8b5cf6;
+  --accent-color: #ec4899;
+  --background-color: #f8fafc;
+  --card-background: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+  --success-color: #22c55e;
+  --error-color: #ef4444;
+  --header-height: 60px;
+  --bottom-nav-height: 60px;
+}
+
+// ============================================
+// Mixins
+// ============================================
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card-style {
+  background: var(--card-background);
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+@mixin touch-friendly {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+}
+
+// ============================================
+// Global Reset & Base Styles
+// ============================================
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ============================================
+// Button Styles
+// ============================================
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+  
+  &-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    }
+    
+    @include touch-friendly;
+  }
+  
+  &-secondary {
+    background: var(--background-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    
+    &:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+    
+    @include touch-friendly;
+  }
+}
+
+// ============================================
+// Input Styles
+// ============================================
+.input-group {
+  margin-bottom: 20px;
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+  }
+  
+  input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    -webkit-appearance: none;
+    appearance: none;
+    
+    &:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+  }
+}
+
+// ============================================
+// Header Styles
+// ============================================
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--card-background);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 0 16px;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  @media (min-width: 1024px) {
+    padding: 0 24px;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  @include touch-friendly;
+  
+  &-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  &-text {
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+.search-bar {
+  flex: 1;
+  max-width: 500px;
+  margin: 0 16px;
+  display: none;
+  
+  @media (min-width: 768px) {
+    display: flex;
+  }
+  
+  @media (min-width: 1024px) {
+    margin: 0 40px;
+  }
+}
+
+.nav-icons {
+  display: flex;
+  gap: 4px;
+  
+  @media (max-width: 640px) {
+    display: none;
+  }
+  
+  button {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+    @include touch-friendly;
+  }
+}
+
+.notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  background: var(--error-color);
+  border-radius: 50%;
+  font-size: 10px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+// ============================================
+// Main Layout
+// ============================================
+.main-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px;
+  
+  @media (min-width: 1024px) {
+    padding: 24px;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 280px 1fr 320px;
+    align-items: start;
+  }
+  
+  @media (min-width: 768px) and (max-width: 1023px) {
+    grid-template-columns: 1fr 280px;
+  }
+}
+
+// ============================================
+// Sidebar Styles
+// ============================================
+.sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  height: fit-content;
+  
+  @media (max-width: 1023px) {
+    display: none;
+  }
+  
+  &-card {
+    @include card-style;
+    margin-bottom: 24px;
+  }
+  
+  &-title {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  
+  &-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    @include touch-friendly;
+    
+    &:hover {
+      background: var(--background-color);
+    }
+    
+    &-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    
+    &-text {
+      flex: 1;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    
+    &-badge {
+      background: var(--error-color);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  }
+}
+
+// ============================================
+// Stories Section
+// ============================================
+.stories {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: var(--card-background);
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: var(--background-color);
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+  }
+  
+  @media (max-width: 640px) {
+    padding: 12px;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  min-width: 72px;
+  @include touch-friendly;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  &-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    
+    @media (max-width: 640px) {
+      width: 64px;
+      height: 64px;
+      padding: 2px;
+    }
+    
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+    }
+  }
+  
+  &-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 68px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// ============================================
+// Post Styles
+// ============================================
+.post {
+  @include card-style;
+  margin-bottom: 24px;
+  
+  @media (max-width: 640px) {
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  
+  &-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  
+  &-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+    
+    @media (max-width: 640px) {
+      width: 42px;
+      height: 42px;
+    }
+  }
+  
+  &-info {
+    flex: 1;
+  }
+  
+  &-author {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 15px;
+  }
+  
+  &-time {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  
+  &-content {
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  
+  &-image {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    max-height: 500px;
+    object-fit: cover;
+  }
+  
+  &-actions {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    
+    @media (max-width: 640px) {
+      padding-top: 8px;
+    }
+  }
+  
+  &-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    font-weight: 500;
+    font-size: 14px;
+    @include touch-friendly;
+    
+    &:hover {
+      color: var(--primary-color);
+      background: var(--background-color);
+    }
+    
+    &.liked {
+      color: var(--error-color);
+    }
+  }
+}
+
+// ============================================
+// Create Post Styles
+// ============================================
+.create-post {
+  @include card-style;
+  margin-bottom: 24px;
+  
+  @media (max-width: 640px) {
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+}
+
+// ============================================
+// Profile Styles
+// ============================================
+.profile {
+  @include card-style;
+  margin-bottom: 24px;
+  overflow: hidden;
+  
+  @media (max-width: 640px) {
+    border-radius: 12px;
+    padding: 0;
+  }
+  
+  &-cover {
+    height: 180px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    
+    @media (max-width: 640px) {
+      height: 140px;
+    }
+  }
+  
+  &-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-top: -60px;
+    margin-left: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    
+    @media (max-width: 640px) {
+      width: 100px;
+      height: 100px;
+      margin-top: -50px;
+      margin-left: 16px;
+    }
+  }
+  
+  &-name {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    
+    @media (max-width: 640px) {
+      font-size: 24px;
+    }
+  }
+  
+  &-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    
+    @media (max-width: 640px) {
+      gap: 24px;
+    }
+  }
+  
+  &-stat {
+    text-align: center;
+    
+    &-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    
+    &-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+  }
+}
+
+// ============================================
+// Bottom Navigation (Mobile)
+// ============================================
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card-background);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  display: none;
+  justify-content: space-around;
+  padding: 8px 4px;
+  z-index: 1000;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-color);
+  
+  @media (max-width: 1023px) {
+    display: flex;
+  }
+  
+  &-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px 12px;
+    min-width: 56px;
+    @include touch-friendly;
+    
+    &-icon {
+      font-size: 24px;
+      margin-bottom: 2px;
+    }
+    
+    &-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    
+    &.active &-label {
+      color: var(--primary-color);
+    }
+  }
+}
+
+.bottom-nav-spacer {
+  height: 70px;
+  
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+// ============================================
+// Auth Pages
+// ============================================
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.auth-card {
+  @include card-style;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  
+  @media (max-width: 480px) {
+    padding: 24px 20px;
+  }
+}
+
+.auth-logo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  svg {
+    width: 40px;
+    height: 40px;
+    color: white;
+  }
+}
+
+.auth-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.auth-subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.auth-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  @include touch-friendly;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ============================================
+// Tab Navigation
+// ============================================
+.tab-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  background: var(--card-background);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  
+  @media (max-width: 640px) {
+    margin-bottom: 16px;
+    padding: 6px;
+  }
+  
+  button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    @include touch-friendly;
+    
+    @media (max-width: 640px) {
+      padding: 10px;
+      font-size: 13px;
+    }
+  }
+}
+
+// ============================================
+// Responsive Utilities
+// ============================================
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+  
+  .header {
+    padding: 0 12px;
+  }
+  
+  .main-layout {
+    padding: 12px;
+  }
+  
+  .stories {
+    padding: 12px;
+  }
+  
+  .post {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .main-layout {
+    grid-template-columns: 1fr 280px;
+    padding: 16px;
+  }
+  
+  .sidebar {
+    display: block !important;
+  }
+}
+
+// ============================================
+// Animations
+// ============================================
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+// ============================================
+// Loading States
+// ============================================
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ============================================
+// Touch Optimizations
+// ============================================
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .sidebar-item,
+  .story,
+  .post-action,
+  .bottom-nav-item {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .input-group input {
+    font-size: 16px; // Prevents zoom on iOS
+  }
+}
